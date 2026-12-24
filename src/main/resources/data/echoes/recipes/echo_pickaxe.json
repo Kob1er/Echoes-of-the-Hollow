@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    " T ",
+    " T "
+  ],
+  "key": {
+    "R": {
+      "item": "echoes:echo_residue"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "echoes:echo_pickaxe",
+    "count": 1
+  }
+}

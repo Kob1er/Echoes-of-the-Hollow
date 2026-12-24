@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "echoes:hollow_stone",
+    "echoes:seal_anchor", "echoes:hollow_altar"
+  ]
+}

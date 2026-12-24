@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "minecraft:amethyst_shard" }, { "item": "minecraft:coal" }],
+  "result": { "item": "echoes:hollow_shard", "count": 1 }
+}

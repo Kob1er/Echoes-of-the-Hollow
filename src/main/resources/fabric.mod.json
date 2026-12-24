@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "echoes",
+  "version": "${version}",
+  "name": "Echoes of the Hollow",
+  "description": "Эхо Полых: осколки, клинок и растущая Пустотность.",
+  "icon": "assets/echoes/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.echoes.hollow.EchoesMod"],
+    "client": ["com.echoes.hollow.client.EchoesClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

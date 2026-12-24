@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["S", "S", "T"],
+  "key": { "S": { "item": "echoes:hollow_shard" }, "T": { "item": "minecraft:stick" } },
+  "result": { "item": "echoes:hollow_blade", "count": 1 }
+}

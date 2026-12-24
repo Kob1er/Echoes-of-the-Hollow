@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SLS",
+    "CCC"
+  ],
+  "key": {
+    "S": {
+      "item": "echoes:hollow_shard"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "C": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "item": "echoes:seal_anchor",
+    "count": 1
+  }
+}

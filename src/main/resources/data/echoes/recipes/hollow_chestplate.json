@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "SRS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "echoes:hollow_shard"
+    },
+    "R": {
+      "item": "echoes:echo_residue"
+    }
+  },
+  "result": {
+    "item": "echoes:hollow_chestplate",
+    "count": 1
+  }
+}
