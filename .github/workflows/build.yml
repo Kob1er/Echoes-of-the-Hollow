@@ -57,3 +57,4 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" "$JAR" --title "Echoes of the Hollow $VERSION" --notes-file CHANGELOG.md
           fi
+
