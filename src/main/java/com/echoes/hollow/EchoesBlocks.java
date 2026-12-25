@@ -3,6 +3,8 @@ package com.echoes.hollow;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.FluidBlock;
+import net.minecraft.fluid.FlowableFluid;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
@@ -23,6 +25,25 @@ public final class EchoesBlocks {
 
     public static final Block HOLLOW_ALTAR = register("hollow_altar", new AltarBlock(
             AbstractBlock.Settings.create().strength(3.0F, 8.0F).sounds(BlockSoundGroup.DEEPSLATE)));
+
+    public static final Block ECHO_RIFT = register("echo_rift", new EchoRiftBlock(
+            AbstractBlock.Settings.create().strength(3.0F, 1200.0F)
+                    .sounds(BlockSoundGroup.AMETHYST_BLOCK).luminance(state -> 7)));
+    public static final Block ECHO_ORE = register("echo_ore", new Block(
+            AbstractBlock.Settings.create().strength(4.0F, 3.0F).requiresTool()
+                    .sounds(BlockSoundGroup.DEEPSLATE).luminance(state -> 4)));
+
+    public static final FlowableFluid BLACK_WATER = Registry.register(Registries.FLUID,
+            new Identifier(EchoesMod.MOD_ID, "black_water"), new BlackWaterFluid.Still());
+    public static final FlowableFluid FLOWING_BLACK_WATER = Registry.register(Registries.FLUID,
+            new Identifier(EchoesMod.MOD_ID, "flowing_black_water"), new BlackWaterFluid.Flowing());
+    public static final Block BLACK_WATER_BLOCK = Registry.register(Registries.BLOCK,
+            new Identifier(EchoesMod.MOD_ID, "black_water"), new FluidBlock(BLACK_WATER,
+                    AbstractBlock.Settings.create().replaceable().noCollision().strength(100.0F)
+                            .dropsNothing().liquid()) {});
+    // Шрам пустоты: место, где блок исчез навсегда
+    public static final Block VOID_SCAR = register("void_scar", new Block(
+            AbstractBlock.Settings.create().strength(-1.0F, 3600000.0F).noCollision().nonOpaque().dropsNothing()));
 
     private static Block register(String name, Block block) {
         Identifier id = new Identifier(EchoesMod.MOD_ID, name);

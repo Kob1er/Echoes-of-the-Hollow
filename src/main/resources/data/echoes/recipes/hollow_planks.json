@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "echoes:hollow_log"
+    }
+  ],
+  "result": {
+    "item": "echoes:hollow_planks",
+    "count": 4
+  }
+}

@@ -3,9 +3,10 @@
   "id": "echoes",
   "version": "${version}",
   "name": "Echoes of the Hollow",
-  "description": "Эхо Полых: осколки, клинок и растущая Пустотность.",
+  "description": "Тёмный мод: Пустотность, порча, ритуалы, измерение Эхо и боссы. / Dark mod: Hollowness, corruption, rituals, the Echo and bosses.",
   "icon": "assets/echoes/icon.png",
   "environment": "*",
+  "mixins": ["echoes.mixins.json"],
   "entrypoints": {
     "main": ["com.echoes.hollow.EchoesMod"],
     "client": ["com.echoes.hollow.client.EchoesClient"]

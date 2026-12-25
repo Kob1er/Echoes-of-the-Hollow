@@ -2,6 +2,8 @@ package com.echoes.hollow;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
@@ -43,6 +45,20 @@ public class HollowEntity extends HostileEntity {
         this.targetSelector.add(2, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
 
+    // Идущего путём Пустоты обычные Полые считают своим
+    @Override
+    public boolean canTarget(LivingEntity target) {
+        if (!(this instanceof HollowBossEntity) && target instanceof ServerPlayerEntity player
+                && HollownessState.get(player.getServer()).getPath(player.getUuid()) == HollownessState.DARK) {
+            return false;
+        }
+        if (!(this instanceof HollowBossEntity)
+                && target.getEquippedStack(EquipmentSlot.HEAD).isOf(EchoesContent.FACELESS_MASK)) {
+            return false;
+        }
+        return super.canTarget(target);
+    }
+
     // Удар Полого добавляет игроку Пустотность
     @Override
     public boolean tryAttack(Entity target) {
@@ -64,16 +80,16 @@ public class HollowEntity extends HostileEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.ENTITY_ENDERMAN_AMBIENT;
+        return EchoesSounds.HOLLOW_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ENTITY_ENDERMAN_HURT;
+        return EchoesSounds.HOLLOW_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENTITY_ENDERMAN_DEATH;
+        return EchoesSounds.HOLLOW_DEATH;
     }
 }

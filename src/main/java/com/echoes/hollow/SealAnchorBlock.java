@@ -32,6 +32,8 @@ public class SealAnchorBlock extends Block {
 
             BlockState clean = found.isOf(EchoesBlocks.HOLLOW_STONE)
                     ? Blocks.STONE.getDefaultState() : Blocks.DIRT.getDefaultState();
+            if (found.isOf(EchoesContent.HOLLOW_LOG)) clean = Blocks.OAK_LOG.getDefaultState();
+            if (found.isOf(EchoesBlocks.BLACK_WATER_BLOCK)) clean = Blocks.WATER.getDefaultState();
             world.setBlockState(target, clean);
             world.spawnParticles(ParticleTypes.END_ROD, target.getX() + 0.5, target.getY() + 1.1,
                     target.getZ() + 0.5, 4, 0.3, 0.2, 0.3, 0.01);

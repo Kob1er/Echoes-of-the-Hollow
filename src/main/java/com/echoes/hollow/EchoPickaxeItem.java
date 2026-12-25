@@ -26,6 +26,11 @@ public class EchoPickaxeItem extends PickaxeItem {
                 && miner.getRandom().nextInt(4) == 0) {
             Block.dropStacks(state, serverWorld, pos, null, miner, stack);
         }
+        // Иногда реальность не выдерживает: на этом месте навсегда остаётся шрам
+        if (!world.isClient && (isOre(state) || state.isIn(BlockTags.BASE_STONE_OVERWORLD))
+                && miner.getRandom().nextInt(20) == 0) {
+            world.setBlockState(pos, EchoesBlocks.VOID_SCAR.getDefaultState());
+        }
         return super.postMine(stack, world, state, pos, miner);
     }
 

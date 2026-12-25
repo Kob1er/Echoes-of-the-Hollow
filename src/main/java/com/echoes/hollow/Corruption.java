@@ -1,6 +1,8 @@
 package com.echoes.hollow;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.PillarBlock;
 import net.minecraft.block.PlantBlock;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.world.ServerWorld;
@@ -12,7 +14,8 @@ public final class Corruption {
     public static final int SEAL_HEIGHT = 4;
 
     public static boolean isCorrupted(BlockState state) {
-        return state.isOf(EchoesBlocks.HOLLOW_SOIL) || state.isOf(EchoesBlocks.HOLLOW_STONE);
+        return state.isOf(EchoesBlocks.BLACK_WATER_BLOCK) || state.isOf(EchoesBlocks.HOLLOW_SOIL) || state.isOf(EchoesBlocks.HOLLOW_STONE)
+                || state.isOf(EchoesContent.HOLLOW_LOG);
     }
 
     public static void corrupt(ServerWorld world, BlockPos pos) {
@@ -20,10 +23,19 @@ public final class Corruption {
 
         BlockState state = world.getBlockState(pos);
         BlockState result;
+        if (state.isOf(Blocks.WATER) && state.getFluidState().isStill()) {
+            if (!isSealed(world, pos)) world.setBlockState(pos, EchoesBlocks.BLACK_WATER_BLOCK.getDefaultState());
+            return;
+        }
         if (state.isIn(BlockTags.DIRT)) {
             result = EchoesBlocks.HOLLOW_SOIL.getDefaultState();
         } else if (state.isIn(BlockTags.BASE_STONE_OVERWORLD)) {
             result = EchoesBlocks.HOLLOW_STONE.getDefaultState();
+        } else if (state.isIn(BlockTags.LOGS)) {
+            result = EchoesContent.HOLLOW_LOG.getDefaultState();
+            if (state.contains(PillarBlock.AXIS)) {
+                result = result.with(PillarBlock.AXIS, state.get(PillarBlock.AXIS));
+            }
         } else {
             return;
         }

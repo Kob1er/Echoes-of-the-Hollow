@@ -2,6 +2,6 @@
   "replace": false,
   "values": [
     "echoes:hollow_stone",
-    "echoes:seal_anchor", "echoes:hollow_altar"
+    "echoes:seal_anchor", "echoes:hollow_altar", "echoes:echo_rift", "echoes:echo_ore", "echoes:ancient_stone"
   ]
 }

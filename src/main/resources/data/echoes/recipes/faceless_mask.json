@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "echoes:hollow_shard"
+    },
+    "F": {
+      "item": "echoes:face_core"
+    }
+  },
+  "result": {
+    "item": "echoes:faceless_mask",
+    "count": 1
+  }
+}

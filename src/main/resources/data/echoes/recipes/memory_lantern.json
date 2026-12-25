@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SMS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "echoes:hollow_shard"
+    },
+    "M": {
+      "item": "echoes:severed_memory"
+    }
+  },
+  "result": {
+    "item": "echoes:memory_lantern",
+    "count": 1
+  }
+}

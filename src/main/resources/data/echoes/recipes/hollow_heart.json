@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "echoes:fear_core"
+    },
+    {
+      "item": "echoes:hunger_core"
+    },
+    {
+      "item": "echoes:name_core"
+    },
+    {
+      "item": "echoes:severed_memory"
+    }
+  ],
+  "result": {
+    "item": "echoes:hollow_heart",
+    "count": 1
+  }
+}

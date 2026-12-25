@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "echoes:fear_core"
+    },
+    {
+      "item": "echoes:hunger_core"
+    },
+    {
+      "item": "echoes:name_core"
+    },
+    {
+      "item": "minecraft:lantern"
+    }
+  ],
+  "result": {
+    "item": "echoes:great_seal",
+    "count": 1
+  }
+}

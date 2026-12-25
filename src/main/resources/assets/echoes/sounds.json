@@ -1,0 +1,32 @@
+{
+  "hollow_ambient": {
+    "subtitle": "subtitles.echoes.hollow_ambient",
+    "sounds": [
+      "echoes:hollow_ambient"
+    ]
+  },
+  "hollow_hurt": {
+    "subtitle": "subtitles.echoes.hollow_hurt",
+    "sounds": [
+      "echoes:hollow_hurt"
+    ]
+  },
+  "hollow_death": {
+    "subtitle": "subtitles.echoes.hollow_death",
+    "sounds": [
+      "echoes:hollow_death"
+    ]
+  },
+  "ritual": {
+    "subtitle": "subtitles.echoes.ritual",
+    "sounds": [
+      "echoes:ritual"
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.echoes.heartbeat",
+    "sounds": [
+      "echoes:heartbeat"
+    ]
+  }
+}

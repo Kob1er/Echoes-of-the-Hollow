@@ -28,7 +28,10 @@ public class HollowBladeItem extends SwordItem {
 
             // Клинок кормит Пустоту внутри владельца
             if (attacker instanceof ServerPlayerEntity player) {
-                HollownessState.get(player.getServer()).add(player.getUuid(), 3);
+                // У Полого клинок крадёт часть Пустоты и лечит владельца
+                boolean stolen = target instanceof HollowEntity;
+                if (stolen) player.heal(1.0F);
+                HollownessState.get(player.getServer()).add(player.getUuid(), stolen ? 5 : 3);
             }
         }
         return super.postHit(stack, target, attacker);

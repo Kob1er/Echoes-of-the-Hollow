@@ -72,13 +72,40 @@ public class EchoesMod implements ModInitializer {
     public static final Item HOLLOW_BOOTS = register("hollow_boots",
             new ArmorItem(HOLLOWBOUND, ArmorItem.Type.BOOTS, new Item.Settings()));
 
+    public static final EntityType<HollowHungerEntity> HOLLOW_HUNGER = Registry.register(
+            Registries.ENTITY_TYPE, new Identifier(MOD_ID, "hollow_hunger"),
+            FabricEntityTypeBuilder.<HollowHungerEntity>create(SpawnGroup.MONSTER, HollowHungerEntity::new)
+                    .dimensions(EntityDimensions.fixed(0.9F, 2.9F))
+                    .build());
+    public static final EntityType<NamelessEntity> NAMELESS = Registry.register(
+            Registries.ENTITY_TYPE, new Identifier(MOD_ID, "nameless"),
+            FabricEntityTypeBuilder.<NamelessEntity>create(SpawnGroup.MONSTER, NamelessEntity::new)
+                    .dimensions(EntityDimensions.fixed(0.9F, 2.9F))
+                    .build());
+    public static final Item FEAR_CORE = register("fear_core", new Item(new Item.Settings()));
+    public static final Item HUNGER_CORE = register("hunger_core", new Item(new Item.Settings()));
+    public static final Item NAME_CORE = register("name_core", new Item(new Item.Settings()));
+    public static final Item GREAT_SEAL = register("great_seal", new Item(new Item.Settings()));
+    public static final Item HOLLOW_HEART = register("hollow_heart", new Item(new Item.Settings()));
+
+    public static final Item VEIL_DAGGER = register("veil_dagger",
+            new VeilDaggerItem(new HollowToolMaterial(), 1, -1.6F, new Item.Settings()));
+    public static final Item OBLIVION_PICKAXE = register("oblivion_pickaxe",
+            new EchoPickaxeItem(new OblivionToolMaterial(), 1, -2.8F, new Item.Settings()));
+
+    public static final Item CORRUPTION_SEED = register("corruption_seed",
+            new CorruptionSeedItem(new Item.Settings()));
+
     private static Item register(String name, Item item) {
         return Registry.register(Registries.ITEM, new Identifier(MOD_ID, name), item);
     }
 
     @Override
     public void onInitialize() {
+        EchoesSounds.init();
         EchoesBlocks.init();
+        EchoesContent.init();
+        Abilities.init();
 
         // Своя вкладка в творческом режиме для всего, что есть в моде
         Registry.register(Registries.ITEM_GROUP, new Identifier(MOD_ID, "main"), FabricItemGroup.builder()
@@ -98,7 +125,9 @@ public class EchoesMod implements ModInitializer {
                 SpawnGroup.MONSTER, HOLLOW, 40, 1, 2);
 
 
-        FabricDefaultAttributeRegistry.register(HOLLOW_FEAR, HollowFearEntity.createFearAttributes());
+        FabricDefaultAttributeRegistry.register(HOLLOW_FEAR, HollowFearEntity.createBossAttributes());
+        FabricDefaultAttributeRegistry.register(HOLLOW_HUNGER, HollowHungerEntity.createBossAttributes());
+        FabricDefaultAttributeRegistry.register(NAMELESS, NamelessEntity.createBossAttributes());
 
         ServerTickEvents.END_SERVER_TICK.register(Hollowness::tick);
 
